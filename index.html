@@ -510,8 +510,8 @@
     <!-- JAVASCRIPT LOGIC & MULTILINGUE (FR / PL / EN)                     -->
     <!-- ================================================================= -->
     <script>
-        // URL GOOGLE APPS SCRIPT EN DUR (À REMPLACER PAR VOTRE URL /exec)
-        const HARDCODED_SCRIPT_URL = 'https://script.google.com/macros/s/TON_ID_DE_SCRIPT/exec';
+        // Remplacer par l'URL de déploiement /exec de l'application Google Apps Script.
+        const HARDCODED_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqUMEVaxl7lszH6gBYqGUy0IukMape1bMJyjIPHnr5Ew7nrnuh3O1hRT9tgcIjoFv_/exec';
 
         let currentLang = localStorage.getItem('wedding_lang') || 'fr';
 
@@ -559,6 +559,7 @@
                 btn_send: "Envoyer ma réponse",
                 btn_sending: "Envoi en cours...",
                 msg_success: "Merci ! Votre réponse a bien été enregistrée.",
+                msg_not_configured: "Le formulaire n'est pas relié à Google Sheets. Aucune réponse n'a été envoyée.",
                 msg_error: "Une erreur s'est produite lors de l'envoi. Veuillez réessayer.",
                 footer_thanks: "Nous avons hâte de célébrer ce jour inoubliable à vos côtés."
             },
@@ -605,6 +606,7 @@
                 btn_send: "Wyślij odpowiedź",
                 btn_sending: "Wysyłanie...",
                 msg_success: "Dziękujemy! Twoja odpowiedź została zapisana.",
+                msg_not_configured: "Formularz nie jest połączony z Arkuszem Google. Odpowiedź nie została wysłana.",
                 msg_error: "Wystąpił błąd podczas wysyłania. Spróbuj ponownie.",
                 footer_thanks: "Nie możemy się doczekać, aby świętować ten wyjątkowy dzień razem z Wami."
             },
@@ -651,6 +653,7 @@
                 btn_send: "Submit Response",
                 btn_sending: "Sending...",
                 msg_success: "Thank you! Your response has been recorded.",
+                msg_not_configured: "This form is not connected to Google Sheets. Your response was not sent.",
                 msg_error: "An error occurred while sending. Please try again.",
                 footer_thanks: "We look forward to celebrating this unforgettable day with you."
             }
@@ -721,6 +724,13 @@
             const spinner = document.getElementById('rsvpSpinner');
             const alertBox = document.getElementById('rsvpAlert');
 
+            if (HARDCODED_SCRIPT_URL.includes('TON_ID_DE_SCRIPT')) {
+                alertBox.className = "mb-6 p-4 rounded-2xl text-sm border bg-red-50 border-red-200 text-red-800 text-center font-medium";
+                alertBox.textContent = i18n[currentLang].msg_not_configured;
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
             const formData = new FormData(e.target);
             const data = {
                 nom: formData.get('fullName'),
@@ -741,17 +751,12 @@
             alertBox.classList.add('hidden');
 
             try {
-                if (HARDCODED_SCRIPT_URL && !HARDCODED_SCRIPT_URL.includes('TON_ID_DE_SCRIPT')) {
-                    await fetch(HARDCODED_SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(data)
-                    });
-                } else {
-                    // Simulation si l'URL Apps Script n'est pas encore renseignée
-                    await new Promise(resolve => setTimeout(resolve, 800));
-                }
+                await fetch(HARDCODED_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify(data)
+                });
 
                 alertBox.className = "mb-6 p-4 rounded-2xl text-sm border bg-emerald-50/90 border-emerald-200 text-sage-dark text-center font-medium";
                 alertBox.innerHTML = `<i class="fa-solid fa-check mr-2 text-champagne-dark"></i> ${i18n[currentLang].msg_success}`;
