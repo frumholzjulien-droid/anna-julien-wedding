@@ -3,781 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anna & Julien — 17.07.2027</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Anna &amp; Julien — Mariage</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ivory: {
-                            DEFAULT: '#F9F7F2',
-                            dark: '#F1EDE4',
-                        },
-                        sage: {
-                            light: '#8A9A90',
-                            medium: '#5C6E64',
-                            dark: '#243B31',
-                        },
-                        champagne: {
-                            light: '#DFD3B9',
-                            DEFAULT: '#C5B38A',
-                            dark: '#A89468',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
-                        serif: ['Cormorant Garamond', 'serif'],
-                        script: ['Alex Brush', 'cursive'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts : Alex Brush, Cormorant Garamond, Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-ivory: #F9F7F2;
+            --bg-card: #FFFFFF;
+            --text-forest: #243B31;
+            --text-sage: #5C6E64;
+            --accent-gold: #C5B38A;
+            --border-gold: rgba(197, 179, 138, 0.35);
+        }
+
         body {
-            background-color: #F9F7F2;
-            color: #243B31;
+            background-color: var(--bg-ivory);
+            color: var(--text-forest);
             font-family: 'Montserrat', sans-serif;
         }
-        /* Subtle botanical paper texture effect */
-        .paper-card {
-            background-color: #FFFFFF;
-            border: 1px solid rgba(197, 179, 138, 0.45);
-            box-shadow: 0 10px 30px -10px rgba(36, 59, 49, 0.06);
+
+        .font-script {
+            font-family: 'Alex Brush', cursive;
         }
-        .timeline-line {
-            background-color: #5C6E64;
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', serif;
         }
-        /* Custom Radio Styling */
-        input[type="radio"]:checked {
-            accent-color: #243B31;
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
         }
     </style>
 </head>
-<body class="bg-ivory text-sage-dark antialiased selection:bg-sage-dark selection:text-ivory">
+<body class="antialiased selection:bg-[#243B31] selection:text-[#F9F7F2]">
 
-    <!-- ================================================================= -->
-    <!-- NAVIGATION BAR (ACCÈS DIRECT SANS MOT DE PASSE)                    -->
-    <!-- ================================================================= -->
-    <nav class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-champagne/30 transition-all">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Monogram -->
-                <a href="#hero" class="font-script text-3xl sm:text-4xl text-sage-dark tracking-wide">
-                    A <span class="text-champagne">&amp;</span> J
-                </a>
+    <!-- NAVIGATION & SÉLECTEUR DE LANGUE -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#F9F7F2]/95 backdrop-blur-md border-b border-[#C5B38A]/30">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#home" class="font-script text-3xl text-[#243B31]">Anna &amp; Julien</a>
 
-                <!-- Desktop Nav Links -->
-                <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-medium text-sage-medium">
-                    <a href="#hero" class="hover:text-sage-dark transition" data-i18n="nav_home">Accueil</a>
-                    <a href="#schedule" class="hover:text-sage-dark transition" data-i18n="nav_schedule">Le déroulé</a>
-                    <a href="#venue" class="hover:text-sage-dark transition" data-i18n="nav_venue">Lieu</a>
-                    <a href="#rsvp" class="px-5 py-2.5 bg-sage-dark text-ivory rounded-full hover:bg-sage-medium transition tracking-widest" data-i18n="nav_rsvp">RSVP</a>
-                </div>
+            <nav class="hidden md:flex items-center space-x-7 text-xs uppercase tracking-[0.18em] text-[#5C6E64]">
+                <a href="#home" class="hover:text-[#243B31] transition" data-i18n="nav_home">Accueil</a>
+                <a href="#program" class="hover:text-[#243B31] transition" data-i18n="nav_program">Déroulement</a>
+                <a href="#venue" class="hover:text-[#243B31] transition" data-i18n="nav_venue">Réception</a>
+                <a href="#hotel" class="hover:text-[#243B31] transition" data-i18n="nav_hotel">Hôtel</a>
+                <a href="#form" class="hover:text-[#243B31] transition" data-i18n="nav_form">Formulaire</a>
+            </nav>
 
-                <!-- Language Selector -->
-                <div class="flex items-center space-x-1.5 bg-white border border-champagne/40 rounded-full p-1 shadow-sm">
-                    <button onclick="setLanguage('fr')" id="btn-fr" class="px-2.5 py-1 text-xs rounded-full font-medium transition">FR</button>
-                    <button onclick="setLanguage('pl')" id="btn-pl" class="px-2.5 py-1 text-xs rounded-full font-medium transition">PL</button>
-                    <button onclick="setLanguage('en')" id="btn-en" class="px-2.5 py-1 text-xs rounded-full font-medium transition">EN</button>
-                </div>
+            <div class="flex items-center space-x-1.5">
+                <button type="button" onclick="setLanguage('fr')" id="lang-fr" class="px-2.5 py-1 text-xs rounded tracking-wider font-medium transition">FR</button>
+                <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 text-xs rounded tracking-wider font-medium transition">EN</button>
+                <button type="button" onclick="setLanguage('pl')" id="lang-pl" class="px-2.5 py-1 text-xs rounded tracking-wider font-medium transition">PL</button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- ================================================================= -->
-    <!-- HERO SECTION (RECTO DE L'INVITATION)                              -->
-    <!-- ================================================================= -->
-    <section id="hero" class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 px-4 overflow-hidden">
-        <div class="max-w-3xl mx-auto text-center">
-            
-            <!-- Ornement Botanique Rameau d'Olivier & Traits Dorés -->
-            <div class="flex items-center justify-center space-x-4 mb-6">
-                <div class="h-px w-12 sm:w-20 bg-champagne"></div>
-                <svg class="w-28 sm:w-36 h-12 text-sage-medium" viewBox="0 0 180 65" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Tige principale courbée -->
-                    <path d="M15 52C55 32 110 24 165 28" stroke="#5C6E64" stroke-width="1.3" stroke-linecap="round"/>
-                    <!-- Feuilles supérieures -->
-                    <path d="M48 39C45 27 54 18 65 17C64 28 56 36 48 39Z" fill="#8A9A90" fill-opacity="0.35" stroke="#5C6E64" stroke-width="1.1"/>
-                    <path d="M84 31C83 18 94 10 106 11C103 22 93 29 84 31Z" fill="#5C6E64" fill-opacity="0.25" stroke="#5C6E64" stroke-width="1.1"/>
-                    <path d="M122 27C123 16 135 11 146 14C141 23 131 27 122 27Z" fill="#8A9A90" fill-opacity="0.35" stroke="#5C6E64" stroke-width="1.1"/>
-                    <!-- Feuilles inférieures -->
-                    <path d="M62 36C66 47 77 52 88 49C82 40 72 36 62 36Z" fill="#5C6E64" fill-opacity="0.25" stroke="#5C6E64" stroke-width="1.1"/>
-                    <path d="M102 29C106 41 118 45 129 42C122 33 112 29 102 29Z" fill="#8A9A90" fill-opacity="0.35" stroke="#5C6E64" stroke-width="1.1"/>
-                    <path d="M140 28C145 36 155 39 164 35C158 29 149 27 140 28Z" fill="#5C6E64" fill-opacity="0.25" stroke="#5C6E64" stroke-width="1.1"/>
-                    <!-- Petites baies d'olivier -->
-                    <circle cx="42" cy="46" r="2.3" fill="#5C6E64"/>
-                    <circle cx="47" cy="49" r="2" fill="#8A9A90"/>
-                    <circle cx="77" cy="24" r="2.2" fill="#5C6E64"/>
-                    <circle cx="115" cy="20" r="2" fill="#8A9A90"/>
-                </svg>
-                <div class="h-px w-12 sm:w-20 bg-champagne"></div>
-            </div>
-
-            <!-- Surtitre "À nos côtés" -->
-            <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-sage-medium font-medium mb-4" data-i18n="hero_eyebrow">
-                À nos côtés
-            </p>
-
-            <!-- Prénoms en Calligraphie -->
-            <h1 class="font-script text-6xl sm:text-8xl text-sage-dark font-normal leading-tight mb-4">
-                Anna <span class="text-champagne px-1">&amp;</span> Julien
-            </h1>
-
-            <!-- Phrase poétique d'invitation -->
-            <p class="font-script text-2xl sm:text-3xl text-sage-medium mb-6 px-2" data-i18n="hero_poetic">
-                Nous avons la joie de vous convier à notre mariage
-            </p>
-
-            <!-- Trait doré fin -->
-            <div class="w-16 h-px bg-champagne mx-auto mb-6"></div>
-
-            <!-- Date & Lieu principal -->
-            <p class="font-serif text-xl sm:text-2xl text-sage-dark tracking-wide font-medium mb-1" data-i18n="hero_date">
-                17 juillet 2027
-            </p>
-            <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sage-medium mb-10" data-i18n="hero_location">
-                Pałac Radziwiłłów — Balice, Pologne
-            </p>
-
-            <!-- Compte à rebours épuré -->
-            <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-md mx-auto mb-12">
-                <div class="paper-card py-3.5 px-2 rounded-2xl">
-                    <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-dark">00</span>
-                    <span class="text-[10px] sm:text-xs text-sage-medium uppercase tracking-widest mt-1 block" data-i18n="cd_days">Jours</span>
-                </div>
-                <div class="paper-card py-3.5 px-2 rounded-2xl">
-                    <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-dark">00</span>
-                    <span class="text-[10px] sm:text-xs text-sage-medium uppercase tracking-widest mt-1 block" data-i18n="cd_hours">Heures</span>
-                </div>
-                <div class="paper-card py-3.5 px-2 rounded-2xl">
-                    <span id="cd-mins" class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-dark">00</span>
-                    <span class="text-[10px] sm:text-xs text-sage-medium uppercase tracking-widest mt-1 block" data-i18n="cd_mins">Min</span>
-                </div>
-                <div class="paper-card py-3.5 px-2 rounded-2xl">
-                    <span id="cd-secs" class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-dark">00</span>
-                    <span class="text-[10px] sm:text-xs text-sage-medium uppercase tracking-widest mt-1 block" data-i18n="cd_secs">Sec</span>
-                </div>
-            </div>
-
-            <!-- Bouton d'action -->
-            <a href="#rsvp" class="inline-flex items-center px-8 py-3.5 bg-sage-dark hover:bg-sage-medium text-ivory text-xs uppercase tracking-[0.2em] font-medium rounded-full shadow-md transition duration-300" data-i18n="hero_btn">
-                Confirmer ma présence
-            </a>
+    <!-- ACCUEIL -->
+    <section id="home" class="min-h-[90vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-16">
+        <div class="flex items-center justify-center space-x-3 mb-5">
+            <span class="w-10 h-[1px] bg-[#C5B38A]"></span>
+            <svg class="w-10 h-7 text-[#5C6E64]" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M8 28 C22 22, 40 15, 56 8" stroke="#C5B38A" />
+                <path d="M18 24 C15 17, 19 11, 25 13 C25 18, 22 22, 18 24 Z" fill="#5C6E64" fill-opacity="0.2" />
+                <path d="M28 20 C26 12, 31 7, 37 10 C36 15, 32 18, 28 20 Z" fill="#5C6E64" fill-opacity="0.2" />
+                <path d="M39 15 C38 8, 43 4, 48 7 C47 11, 43 14, 39 15 Z" fill="#5C6E64" fill-opacity="0.2" />
+                <path d="M23 22 C27 28, 33 30, 37 26 C34 22, 28 21, 23 22 Z" fill="#5C6E64" fill-opacity="0.2" />
+                <path d="M34 17 C38 23, 44 24, 48 20 C45 17, 39 16, 34 17 Z" fill="#5C6E64" fill-opacity="0.2" />
+            </svg>
+            <span class="w-10 h-[1px] bg-[#C5B38A]"></span>
         </div>
+
+        <p class="text-xs uppercase tracking-[0.22em] text-[#5C6E64] mb-3" data-i18n="top_tagline">À nos côtés • Blisko nas</p>
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-[#243B31] leading-none mb-4">
+            Anna <span class="font-serif-editorial italic text-5xl sm:text-6xl text-[#C5B38A] mx-1">&amp;</span> Julien
+        </h1>
+        <p class="font-serif-editorial italic text-xl sm:text-2xl text-[#5C6E64] max-w-xl mx-auto mb-8" data-i18n="invite_line">
+            Nous avons la joie de vous convier à notre mariage
+        </p>
+
+        <div class="gold-divider w-36 mx-auto mb-6"></div>
+
+        <p class="font-serif-editorial text-2xl sm:text-3xl tracking-wide text-[#243B31] mb-1" data-i18n="wedding_date">
+            5 août 2027
+        </p>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#5C6E64] mb-10">
+            Witkowa Chata • Great Polonia Kraków Airport
+        </p>
+
+        <!-- COMPTE À REBOURS -->
+        <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-md w-full bg-white p-5 sm:p-6 rounded-2xl border border-[#C5B38A]/35 shadow-sm mb-10">
+            <div class="text-center">
+                <span id="cd-days" class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#243B31] block">00</span>
+                <span class="text-[11px] uppercase tracking-[0.15em] text-[#5C6E64]" data-i18n="days">Jours</span>
+            </div>
+            <div class="text-center border-l border-[#C5B38A]/25">
+                <span id="cd-hours" class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#243B31] block">00</span>
+                <span class="text-[11px] uppercase tracking-[0.15em] text-[#5C6E64]" data-i18n="hours">Heures</span>
+            </div>
+            <div class="text-center border-l border-[#C5B38A]/25">
+                <span id="cd-minutes" class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#243B31] block">00</span>
+                <span class="text-[11px] uppercase tracking-[0.15em] text-[#5C6E64]" data-i18n="minutes">Min</span>
+            </div>
+            <div class="text-center border-l border-[#C5B38A]/25">
+                <span id="cd-seconds" class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#243B31] block">00</span>
+                <span class="text-[11px] uppercase tracking-[0.15em] text-[#5C6E64]" data-i18n="seconds">Sec</span>
+            </div>
+        </div>
+
+        <a href="#form" class="bg-[#243B31] text-[#F9F7F2] px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1a2c24] transition shadow-sm" data-i18n="cta_form">
+            Accéder au formulaire
+        </a>
     </section>
 
-    <!-- ================================================================= -->
-    <!-- LE DÉROULÉ / TIMELINE (VERSO DE L'INVITATION)                     -->
-    <!-- ================================================================= -->
-    <section id="schedule" class="py-20 px-4 bg-white/60 border-y border-champagne/25">
-        <div class="max-w-2xl mx-auto">
-            
-            <!-- En-tête de section avec rameau -->
-            <div class="text-center mb-14">
-                <div class="flex items-center justify-center space-x-3 mb-4">
-                    <div class="h-px w-10 bg-champagne"></div>
-                    <i class="fa-solid fa-leaf text-sage-medium text-sm"></i>
-                    <div class="h-px w-10 bg-champagne"></div>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl text-sage-dark font-normal tracking-wide" data-i18n="sched_title">
-                    Le déroulé
-                </h2>
-                <p class="text-xs uppercase tracking-[0.2em] text-sage-medium mt-2" data-i18n="hero_date">17 juillet 2027</p>
-            </div>
+    <!-- DÉROULEMENT DE LA JOURNÉE -->
+    <section id="program" class="py-20 max-w-3xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#C5B38A] mb-2" data-i18n="prog_kicker">5 août 2027</p>
+            <h2 class="font-serif-editorial text-4xl sm:text-5xl text-[#243B31]" data-i18n="prog_title">Le déroulé de la journée</h2>
+            <div class="gold-divider w-28 mx-auto mt-4"></div>
+        </div>
 
-            <!-- Timeline verticale fidèle au verso de la carte -->
-            <div class="relative pl-4 sm:pl-8">
-                
-                <!-- Étape 1 : 15:30 Cérémonie -->
-                <div class="flex items-start group pb-10 relative">
-                    <!-- Icône minimaliste gauche -->
-                    <div class="w-12 sm:w-16 flex-shrink-0 flex justify-center pt-1 text-sage-dark">
-                        <!-- Alliances SVG -->
-                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                            <circle cx="14" cy="21" r="7"/>
-                            <circle cx="22" cy="21" r="7"/>
-                            <path d="M18 10.5C18 9.2 19.5 8.5 20.5 9.5C21.5 8.5 23 9.2 23 10.5C23 12.2 20.5 13.8 20.5 13.8C20.5 13.8 18 12.2 18 10.5Z" stroke="#C5B38A" stroke-width="1.3"/>
-                        </svg>
-                    </div>
-                    <!-- Axe vertical & point -->
-                    <div class="relative flex flex-col items-center mx-4 sm:mx-6">
-                        <div class="w-2.5 h-2.5 rounded-full bg-sage-dark z-10 mt-2.5"></div>
-                        <div class="w-px h-full timeline-line absolute top-3 bottom-[-40px]"></div>
-                    </div>
-                    <!-- Contenu horaire -->
-                    <div class="pt-0.5">
-                        <span class="block text-lg sm:text-xl font-normal text-sage-dark tracking-wider">15:30</span>
-                        <h3 class="font-script text-2xl sm:text-3xl text-sage-medium mt-0.5" data-i18n="ev1_title">Cérémonie</h3>
-                    </div>
+        <div class="bg-white rounded-2xl border border-[#C5B38A]/35 p-6 sm:p-10 shadow-sm">
+            <div class="relative pl-7 sm:pl-9 border-l border-[#C5B38A]/60 space-y-7">
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">15h00</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_1500">Accueil à l'hôtel</p>
                 </div>
 
-                <!-- Étape 2 : 16:45 Toast & vœux -->
-                <div class="flex items-start group pb-10 relative">
-                    <div class="w-12 sm:w-16 flex-shrink-0 flex justify-center pt-1 text-sage-dark">
-                        <!-- Coupes de champagne SVG -->
-                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-                            <path d="M11 11L15 19C15.5 20 14.5 21.5 13 21.5C11.5 21.5 10.5 20 11 19L12.5 11H11Z"/>
-                            <path d="M13 21.5V28M10.5 28H15.5"/>
-                            <path d="M25 11L21 19C20.5 20 21.5 21.5 23 21.5C24.5 21.5 25.5 20 25 19L23.5 11H25Z"/>
-                            <path d="M23 21.5V28M20.5 28H25.5"/>
-                            <path d="M18 6V8M15.5 7L16.5 8.5M20.5 7L19.5 8.5" stroke="#C5B38A"/>
-                        </svg>
-                    </div>
-                    <div class="relative flex flex-col items-center mx-4 sm:mx-6">
-                        <div class="w-2.5 h-2.5 rounded-full bg-sage-dark z-10 mt-2.5"></div>
-                        <div class="w-px h-full timeline-line absolute top-3 bottom-[-40px]"></div>
-                    </div>
-                    <div class="pt-0.5">
-                        <span class="block text-lg sm:text-xl font-normal text-sage-dark tracking-wider">16:45</span>
-                        <h3 class="font-script text-2xl sm:text-3xl text-sage-medium mt-0.5" data-i18n="ev2_title">Toast &amp; vœux</h3>
-                    </div>
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">15h30</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_1530">Cérémonie laïque sur le lieu de réception</p>
                 </div>
 
-                <!-- Étape 3 : 18:00 Cocktail & photos -->
-                <div class="flex items-start group pb-10 relative">
-                    <div class="w-12 sm:w-16 flex-shrink-0 flex justify-center pt-1 text-sage-dark">
-                        <!-- Appareil photo SVG -->
-                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
-                            <rect x="7" y="12" width="22" height="15" rx="2.5"/>
-                            <path d="M13 12L14.8 9H21.2L23 12"/>
-                            <circle cx="18" cy="19.5" r="4.2"/>
-                            <circle cx="25" cy="15" r="0.8" fill="#C5B38A" stroke="none"/>
-                        </svg>
-                    </div>
-                    <div class="relative flex flex-col items-center mx-4 sm:mx-6">
-                        <div class="w-2.5 h-2.5 rounded-full bg-sage-dark z-10 mt-2.5"></div>
-                        <div class="w-px h-full timeline-line absolute top-3 bottom-[-40px]"></div>
-                    </div>
-                    <div class="pt-0.5">
-                        <span class="block text-lg sm:text-xl font-normal text-sage-dark tracking-wider">18:00</span>
-                        <h3 class="font-script text-2xl sm:text-3xl text-sage-medium mt-0.5" data-i18n="ev3_title">Cocktail &amp; photos</h3>
-                    </div>
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">16h30</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_1630">Vin d'honneur français</p>
                 </div>
 
-                <!-- Étape 4 : 19:30 Dîner de noces -->
-                <div class="flex items-start group pb-10 relative">
-                    <div class="w-12 sm:w-16 flex-shrink-0 flex justify-center pt-1 text-sage-dark">
-                        <!-- Assiette & couverts SVG -->
-                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-                            <circle cx="18" cy="18.5" r="6.5"/>
-                            <circle cx="18" cy="18.5" r="4" stroke="#C5B38A"/>
-                            <path d="M8 10V16C8 17.5 9 18 9 18V27M6.5 10V15M9.5 10V15"/>
-                            <path d="M27.5 10V27M27.5 10C29 12 29 16 27.5 18"/>
-                        </svg>
-                    </div>
-                    <div class="relative flex flex-col items-center mx-4 sm:mx-6">
-                        <div class="w-2.5 h-2.5 rounded-full bg-sage-dark z-10 mt-2.5"></div>
-                        <div class="w-px h-full timeline-line absolute top-3 bottom-[-40px]"></div>
-                    </div>
-                    <div class="pt-0.5">
-                        <span class="block text-lg sm:text-xl font-normal text-sage-dark tracking-wider">19:30</span>
-                        <h3 class="font-script text-2xl sm:text-3xl text-sage-medium mt-0.5" data-i18n="ev4_title">Dîner de noces</h3>
-                    </div>
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">18h00</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_1800">Dîner de noces</p>
                 </div>
 
-                <!-- Étape 5 : 21:30 - 4:00 Soirée dansante -->
-                <div class="flex items-start group relative">
-                    <div class="w-12 sm:w-16 flex-shrink-0 flex justify-center pt-1 text-sage-dark">
-                        <!-- Note de musique SVG -->
-                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 24V11L25 9V22"/>
-                            <circle cx="11.5" cy="24" r="2.5"/>
-                            <circle cx="22.5" cy="22" r="2.5"/>
-                        </svg>
-                    </div>
-                    <div class="relative flex flex-col items-center mx-4 sm:mx-6">
-                        <div class="w-2.5 h-2.5 rounded-full bg-sage-dark z-10 mt-2.5"></div>
-                    </div>
-                    <div class="pt-0.5">
-                        <span class="block text-lg sm:text-xl font-normal text-sage-dark tracking-wider">21:30 – 4:00</span>
-                        <h3 class="font-script text-2xl sm:text-3xl text-sage-medium mt-0.5" data-i18n="ev5_title">Soirée dansante</h3>
-                    </div>
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">20h30</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_2030">Deuxième collation</p>
                 </div>
 
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">22h30</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_2230">Troisième collation</p>
+                </div>
+
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">23h30</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_2330">Gâteau de mariage</p>
+                </div>
+
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-[#243B31] border-2 border-[#F9F7F2] absolute -left-[34.5px] sm:-left-[42.5px] top-1.5"></span>
+                    <p class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#243B31]">04h00</p>
+                    <p class="font-serif-editorial italic text-lg sm:text-xl text-[#5C6E64]" data-i18n="step_0400">Fin de la réception</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ================================================================= -->
-    <!-- LIEU DE RÉCEPTION                                                 -->
-    <!-- ================================================================= -->
-    <section id="venue" class="py-20 px-4">
-        <div class="max-w-2xl mx-auto text-center">
-            <div class="w-12 h-px bg-champagne mx-auto mb-8"></div>
-            
-            <div class="paper-card rounded-3xl p-8 sm:p-12">
-                <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-ivory border border-champagne/60 flex items-center justify-center text-champagne">
-                    <i class="fa-solid fa-location-dot text-xl"></i>
-                </div>
-                
-                <h2 class="font-serif text-3xl text-sage-dark mb-2">Pałac Radziwiłłów</h2>
-                <p class="text-sm sm:text-base text-sage-medium font-normal mb-6" data-i18n="venue_address">
-                    ul. Krakowska 1, 32-083 Balice, Pologne
-                </p>
-                
-                <p class="text-xs sm:text-sm text-sage-medium/90 font-light max-w-md mx-auto mb-8 leading-relaxed" data-i18n="venue_desc">
-                    L'ensemble de la journée — de la cérémonie jusqu'au bout de la nuit — se déroulera au cœur du domaine historique du Pałac Radziwiłłów.
-                </p>
-
-                <a href="https://maps.google.com/?q=Palac+Radziwillow+ul.+Krakowska+1+32-083+Balice+Pologne" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center justify-center px-6 py-3 bg-ivory hover:bg-champagne/20 border border-champagne text-sage-dark rounded-full text-xs uppercase tracking-widest font-medium transition">
-                    <i class="fa-solid fa-map-location-dot mr-2 text-champagne-dark"></i>
-                    <span data-i18n="btn_map">Ouvrir dans Google Maps</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- FORMULAIRE RSVP & SONDAGE INDIVIDUEL                              -->
-    <!-- ================================================================= -->
-    <section id="rsvp" class="py-20 px-4 bg-white/60 border-t border-champagne/25">
-        <div class="max-w-2xl mx-auto">
-            
-            <!-- En-tête RSVP avec date limite de la carte -->
-            <div class="text-center mb-12">
-                <div class="flex items-center justify-center space-x-3 mb-4">
-                    <div class="h-px w-10 bg-champagne"></div>
-                    <i class="fa-regular fa-envelope text-champagne-dark text-sm"></i>
-                    <div class="h-px w-10 bg-champagne"></div>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl text-sage-dark mb-3" data-i18n="rsvp_title">
-                    Réponses en ligne
-                </h2>
-                <p class="text-sm sm:text-base font-medium text-sage-dark bg-ivory inline-block px-5 py-2 rounded-full border border-champagne/50 mb-4" data-i18n="rsvp_deadline">
-                    Merci de confirmer votre présence avant le 17 mai 2027
-                </p>
-                <p class="text-xs sm:text-sm text-sage-medium block" data-i18n="rsvp_intro">
-                    Merci de remplir ce formulaire individuellement pour chaque personne.
-                </p>
-            </div>
-
-            <!-- Message de confirmation / erreur -->
-            <div id="rsvpAlert" class="hidden mb-6 p-4 rounded-2xl text-sm border text-center"></div>
-
-            <!-- Formulaire -->
-            <form id="rsvpForm" onsubmit="submitRSVP(event)" class="paper-card p-6 sm:p-10 rounded-3xl space-y-6">
-                
-                <!-- Nom et Prénom -->
+    <!-- LIEU DE RÉCEPTION & HÔTEL -->
+    <section class="py-16 max-w-5xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- RÉCEPTION -->
+            <div id="venue" class="bg-white p-8 sm:p-10 rounded-2xl border border-[#C5B38A]/35 shadow-sm flex flex-col justify-between">
                 <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_fullname">
-                        Nom et Prénom *
-                    </label>
-                    <input type="text" name="fullName" required data-i18n-ph="ph_fullname" placeholder="Ex : Camille Martin" 
-                           class="w-full px-4 py-3 bg-ivory/60 border border-champagne/60 rounded-xl focus:ring-1 focus:ring-sage-dark focus:border-sage-dark focus:outline-none text-sage-dark text-sm transition">
-                </div>
-
-                <!-- Présence au mariage -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_att_wedding">
-                        Serez-vous présent au mariage ? *
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="attWedding" value="Oui" required class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_yes">Oui</span>
-                        </label>
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="attWedding" value="Non" class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_no">Non</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Présence au brunch du lendemain -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_att_brunch">
-                        Présence au brunch du lendemain ? *
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="attBrunch" value="Oui" required class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_yes">Oui</span>
-                        </label>
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="attBrunch" value="Non" class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_no">Non</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Repas végétarien -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_vegetarian">
-                        Souhaitez-vous un menu végétarien ? *
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="vegetarian" value="Oui" required class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_yes">Oui</span>
-                        </label>
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="vegetarian" value="Non" class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_no">Non</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Allergies ou régimes particuliers -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_allergies">
-                        Allergies ou régimes particuliers
-                    </label>
-                    <input type="text" name="allergies" data-i18n-ph="ph_allergies" placeholder="Ex : Gluten, fruits à coque, lactose..." 
-                           class="w-full px-4 py-3 bg-ivory/60 border border-champagne/60 rounded-xl focus:ring-1 focus:ring-sage-dark focus:border-sage-dark focus:outline-none text-sage-dark text-sm transition">
-                </div>
-
-                <!-- Consommation d'alcool -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_alcohol">
-                        Consommez-vous de l'alcool ? *
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="alcohol" value="Oui" required class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_yes">Oui</span>
-                        </label>
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="alcohol" value="Non" class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_no">Non</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Demande de chambre sur place -->
-                <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-1" data-i18n="lbl_room">
-                        Souhaitez-vous une chambre sur place ? *
-                    </label>
-                    <p class="text-xs text-sage-medium italic mb-3 leading-relaxed" data-i18n="note_room">
-                        Note : Le nombre de chambres disponibles sur le domaine étant limité, nous procéderons à l'attribution manuellement après réception des réponses.
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#C5B38A] mb-2" data-i18n="venue_kicker">Lieu de réception</p>
+                    <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#243B31] mb-3">Witkowa Chata</h2>
+                    <div class="gold-divider w-20 mb-5"></div>
+                    <p class="text-sm text-[#5C6E64] leading-relaxed" data-i18n="venue_desc">
+                        Cérémonie laïque, vin d'honneur français, dîner de noces, collations, gâteau de mariage et soirée dansante jusqu'à 4h00.
                     </p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="room" value="Oui" required class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_yes">Oui</span>
-                        </label>
-                        <label class="flex items-center p-3.5 bg-ivory/60 border border-champagne/60 rounded-xl cursor-pointer hover:border-sage-dark transition">
-                            <input type="radio" name="room" value="Non" class="w-4 h-4">
-                            <span class="ml-3 text-sm font-medium text-sage-dark" data-i18n="opt_no">Non</span>
-                        </label>
-                    </div>
                 </div>
+            </div>
 
-                <!-- Remarques / demandes particulières -->
+            <!-- HÔTEL -->
+            <div id="hotel" class="bg-white p-8 sm:p-10 rounded-2xl border border-[#C5B38A]/35 shadow-sm flex flex-col justify-between">
                 <div>
-                    <label class="block text-xs font-semibold text-sage-dark uppercase tracking-widest mb-2" data-i18n="lbl_comments">
-                        Remarques ou demandes particulières
-                    </label>
-                    <textarea name="comments" rows="3" data-i18n-ph="ph_comments" placeholder="Une question, une chanson préférée ou un mot doux..." 
-                              class="w-full px-4 py-3 bg-ivory/60 border border-champagne/60 rounded-xl focus:ring-1 focus:ring-sage-dark focus:border-sage-dark focus:outline-none text-sage-dark text-sm transition"></textarea>
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#C5B38A] mb-2" data-i18n="hotel_kicker">Hébergement</p>
+                    <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#243B31] mb-3">Great Polonia Kraków Airport</h2>
+                    <div class="gold-divider w-20 mb-5"></div>
+                    <p class="text-sm text-[#5C6E64] leading-relaxed" data-i18n="hotel_desc">
+                        Accueil à l'hôtel prévu à 15h00 pour vous installer tranquillement avant le départ vers le lieu de réception.
+                    </p>
                 </div>
-
-                <!-- Bouton d'envoi -->
-                <button type="submit" id="rsvpSubmitBtn"
-                        class="w-full py-4 px-6 bg-sage-dark hover:bg-sage-medium text-ivory text-xs uppercase tracking-[0.2em] font-medium rounded-full shadow-md transition duration-300 flex items-center justify-center">
-                    <span id="rsvpSubmitText" data-i18n="btn_send">Envoyer ma réponse</span>
-                    <i id="rsvpSpinner" class="fa-solid fa-spinner fa-spin ml-2 hidden"></i>
-                </button>
-            </form>
+            </div>
         </div>
     </section>
 
-    <!-- ================================================================= -->
-    <!-- FOOTER                                                            -->
-    <!-- ================================================================= -->
-    <footer class="py-14 bg-ivory text-center border-t border-champagne/30 px-4">
-        <div class="max-w-3xl mx-auto">
-            <p class="font-script text-4xl text-sage-dark mb-2">Anna <span class="text-champagne">&amp;</span> Julien</p>
-            <p class="text-xs uppercase tracking-[0.2em] text-sage-medium mb-6" data-i18n="hero_date">17 juillet 2027</p>
-            <div class="w-10 h-px bg-champagne mx-auto mb-6"></div>
-            <p class="text-xs text-sage-medium font-light" data-i18n="footer_thanks">
-                Nous avons hâte de célébrer ce jour inoubliable à vos côtés.
+    <!-- FORMULAIRE GOOGLE FORM -->
+    <section id="form" class="py-20 max-w-3xl mx-auto px-4">
+        <div class="bg-white p-8 sm:p-12 rounded-3xl border border-[#C5B38A]/40 shadow-sm text-center">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#C5B38A] mb-2" data-i18n="form_kicker">Questionnaire</p>
+            <h2 class="font-serif-editorial text-4xl sm:text-5xl text-[#243B31] mb-3" data-i18n="form_title">Formulaire en ligne</h2>
+            <div class="gold-divider w-24 mx-auto mb-5"></div>
+            <p class="text-sm sm:text-base text-[#5C6E64] max-w-xl mx-auto mb-8 leading-relaxed" data-i18n="form_desc">
+                Toutes vos informations et préférences sont recueillies directement via notre formulaire Google Form.
+            </p>
+
+            <a href="https://forms.gle/EdrPtHFdgsF8TUSRA" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#243B31] text-[#F9F7F2] px-8 py-4 rounded-full text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1a2c24] transition">
+                <span data-i18n="form_btn">Ouvrir le formulaire Google Form</span>
+            </a>
+
+            <p class="text-xs text-[#5C6E64] mt-6 break-all">
+                https://forms.gle/EdrPtHFdgsF8TUSRA
             </p>
         </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 text-center text-xs uppercase tracking-[0.18em] text-[#5C6E64] border-t border-[#C5B38A]/30">
+        <p>Anna &amp; Julien • 5 août 2027</p>
     </footer>
 
-    <!-- ================================================================= -->
-    <!-- JAVASCRIPT LOGIC & MULTILINGUE (FR / PL / EN)                     -->
-    <!-- ================================================================= -->
     <script>
-        // Remplacer par l'URL de déploiement /exec de l'application Google Apps Script.
-        const HARDCODED_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqUMEVaxl7lszH6gBYqGUy0IukMape1bMJyjIPHnr5Ew7nrnuh3O1hRT9tgcIjoFv_/exec';
-
         let currentLang = localStorage.getItem('wedding_lang') || 'fr';
 
-        const i18n = {
+        const translations = {
             fr: {
                 nav_home: "Accueil",
-                nav_schedule: "Le déroulé",
-                nav_venue: "Lieu",
-                nav_rsvp: "RSVP",
-                hero_eyebrow: "À nos côtés",
-                hero_poetic: "Nous avons la joie de vous convier à notre mariage",
-                hero_date: "17 juillet 2027",
-                hero_location: "Pałac Radziwiłłów — Balice, Pologne",
-                cd_days: "Jours",
-                cd_hours: "Heures",
-                cd_mins: "Min",
-                cd_secs: "Sec",
-                hero_btn: "Confirmer ma présence",
-                sched_title: "Le déroulé",
-                ev1_title: "Cérémonie",
-                ev2_title: "Toast & vœux",
-                ev3_title: "Cocktail & photos",
-                ev4_title: "Dîner de noces",
-                ev5_title: "Soirée dansante",
-                venue_address: "ul. Krakowska 1, 32-083 Balice, Pologne",
-                venue_desc: "L'ensemble de la journée — de la cérémonie jusqu'au bout de la nuit — se déroulera au cœur du domaine historique du Pałac Radziwiłłów.",
-                btn_map: "Ouvrir dans Google Maps",
-                rsvp_title: "Réponses en ligne",
-                rsvp_deadline: "Merci de confirmer votre présence avant le 17 mai 2027",
-                rsvp_intro: "Merci de remplir ce formulaire individuellement pour chaque personne.",
-                lbl_fullname: "Nom et Prénom *",
-                ph_fullname: "Ex : Camille Martin",
-                lbl_att_wedding: "Serez-vous présent au mariage ? *",
-                lbl_att_brunch: "Présence au brunch du lendemain ? *",
-                lbl_vegetarian: "Souhaitez-vous un menu végétarien ? *",
-                lbl_allergies: "Allergies ou régimes particuliers",
-                ph_allergies: "Ex : Gluten, fruits à coque, lactose...",
-                lbl_alcohol: "Consommez-vous de l'alcool ? *",
-                lbl_room: "Souhaitez-vous une chambre sur place ? *",
-                note_room: "Note : Le nombre de chambres disponibles sur le domaine étant limité, nous procéderons à l'attribution manuellement après réception des réponses.",
-                lbl_comments: "Remarques ou demandes particulières",
-                ph_comments: "Une question, une chanson préférée ou un mot doux...",
-                opt_yes: "Oui",
-                opt_no: "Non",
-                btn_send: "Envoyer ma réponse",
-                btn_sending: "Envoi en cours...",
-                msg_success: "Merci ! Votre réponse a bien été enregistrée.",
-                msg_not_configured: "Le formulaire n'est pas relié à Google Sheets. Aucune réponse n'a été envoyée.",
-                msg_error: "Une erreur s'est produite lors de l'envoi. Veuillez réessayer.",
-                footer_thanks: "Nous avons hâte de célébrer ce jour inoubliable à vos côtés."
-            },
-            pl: {
-                nav_home: "Strona główna",
-                nav_schedule: "Ten dzień",
-                nav_venue: "Miejsce",
-                nav_rsvp: "RSVP",
-                hero_eyebrow: "Blisko nas",
-                hero_poetic: "Mamy zaszczyt zaprosić Was na nasz ślub",
-                hero_date: "17 lipca 2027",
-                hero_location: "Pałac Radziwiłłów — Balice, Polska",
-                cd_days: "Dni",
-                cd_hours: "Godz",
-                cd_mins: "Min",
-                cd_secs: "Sek",
-                hero_btn: "Potwierdź obecność",
-                sched_title: "Ten dzień",
-                ev1_title: "Ceremonia ślubna",
-                ev2_title: "Toast i życzenia",
-                ev3_title: "Koktajl i zdjęcia",
-                ev4_title: "Kolacja weselna",
-                ev5_title: "Zabawa taneczna",
-                venue_address: "ul. Krakowska 1, 32-083 Balice, Polska",
-                venue_desc: "Cała uroczystość — od ceremonii aż do białego rana — odbędzie się w zabytkowym zespole pałacowo-parkowym Pałacu Radziwiłłów.",
-                btn_map: "Zobacz na mapie Google",
-                rsvp_title: "Odpowiedź online",
-                rsvp_deadline: "Prosimy o potwierdzenie do 17 maja 2027",
-                rsvp_intro: "Prosimy o wypełnienie formularza indywidualnie dla każdej osoby.",
-                lbl_fullname: "Imię i Nazwisko *",
-                ph_fullname: "Np. Jan Kowalski",
-                lbl_att_wedding: "Czy będziesz obecny/a na ślubie? *",
-                lbl_att_brunch: "Czy będziesz obecny/a na poprawinach / brunchu? *",
-                lbl_vegetarian: "Czy wybierasz menu wegetariańskie? *",
-                lbl_allergies: "Alergie lub specjalne diety",
-                ph_allergies: "Np. Gluten, orzechy, laktoza...",
-                lbl_alcohol: "Czy spożywasz alkohol? *",
-                lbl_room: "Czy potrzebujesz noclegu na miejscu? *",
-                note_room: "Uwaga: Liczba pokoi w pałacu jest ograniczona. Przydział pokoi nastąpi ręcznie po zebraniu wszystkich odpowiedzi.",
-                lbl_comments: "Uwagi lub specjalne życzenia",
-                ph_comments: "Pytanie, ulubiona piosenka lub kilka miłych słów...",
-                opt_yes: "Tak",
-                opt_no: "Nie",
-                btn_send: "Wyślij odpowiedź",
-                btn_sending: "Wysyłanie...",
-                msg_success: "Dziękujemy! Twoja odpowiedź została zapisana.",
-                msg_not_configured: "Formularz nie jest połączony z Arkuszem Google. Odpowiedź nie została wysłana.",
-                msg_error: "Wystąpił błąd podczas wysyłania. Spróbuj ponownie.",
-                footer_thanks: "Nie możemy się doczekać, aby świętować ten wyjątkowy dzień razem z Wami."
+                nav_program: "Déroulement",
+                nav_venue: "Réception",
+                nav_hotel: "Hôtel",
+                nav_form: "Formulaire",
+                top_tagline: "À nos côtés • Blisko nas",
+                invite_line: "Nous avons la joie de vous convier à notre mariage",
+                wedding_date: "5 août 2027",
+                days: "Jours",
+                hours: "Heures",
+                minutes: "Min",
+                seconds: "Sec",
+                cta_form: "Accéder au formulaire",
+                prog_kicker: "5 août 2027",
+                prog_title: "Le déroulé de la journée",
+                step_1500: "Accueil à l'hôtel",
+                step_1530: "Cérémonie laïque sur le lieu de réception",
+                step_1630: "Vin d'honneur français",
+                step_1800: "Dîner de noces",
+                step_2030: "Deuxième collation",
+                step_2230: "Troisième collation",
+                step_2330: "Gâteau de mariage",
+                step_0400: "Fin de la réception",
+                venue_kicker: "Lieu de réception",
+                venue_desc: "Cérémonie laïque, vin d'honneur français, dîner de noces, collations, gâteau de mariage et soirée dansante jusqu'à 4h00.",
+                hotel_kicker: "Hébergement",
+                hotel_desc: "Accueil à l'hôtel prévu à 15h00 pour vous installer tranquillement avant le départ vers le lieu de réception.",
+                form_kicker: "Questionnaire",
+                form_title: "Formulaire en ligne",
+                form_desc: "Toutes vos informations et préférences sont recueillies directement via notre formulaire Google Form.",
+                form_btn: "Ouvrir le formulaire Google Form"
             },
             en: {
                 nav_home: "Home",
-                nav_schedule: "The Schedule",
+                nav_program: "Schedule",
                 nav_venue: "Venue",
-                nav_rsvp: "RSVP",
-                hero_eyebrow: "By our side",
-                hero_poetic: "We are delighted to invite you to our wedding",
-                hero_date: "July 17, 2027",
-                hero_location: "Pałac Radziwiłłów — Balice, Poland",
-                cd_days: "Days",
-                cd_hours: "Hours",
-                cd_mins: "Min",
-                cd_secs: "Sec",
-                hero_btn: "Confirm Attendance",
-                sched_title: "The Schedule",
-                ev1_title: "Wedding Ceremony",
-                ev2_title: "Toast & Wishes",
-                ev3_title: "Cocktail & Photos",
-                ev4_title: "Wedding Dinner",
-                ev5_title: "Dance Party",
-                venue_address: "ul. Krakowska 1, 32-083 Balice, Poland",
-                venue_desc: "The entire celebration — from the ceremony until the early hours — will take place at the historic Pałac Radziwiłłów estate.",
-                btn_map: "Open in Google Maps",
-                rsvp_title: "Online RSVP",
-                rsvp_deadline: "Please confirm your attendance before May 17, 2027",
-                rsvp_intro: "Please fill out this form individually for each guest.",
-                lbl_fullname: "Full Name *",
-                ph_fullname: "e.g. Emma Smith",
-                lbl_att_wedding: "Will you attend the wedding? *",
-                lbl_att_brunch: "Will you attend the next-day brunch? *",
-                lbl_vegetarian: "Would you like a vegetarian menu? *",
-                lbl_allergies: "Allergies or dietary restrictions",
-                ph_allergies: "e.g. Gluten, nuts, dairy...",
-                lbl_alcohol: "Do you drink alcohol? *",
-                lbl_room: "Would you like a room on-site? *",
-                note_room: "Note: On-site rooms are limited. We will allocate rooms manually once all responses are received.",
-                lbl_comments: "Remarks or special requests",
-                ph_comments: "A question, a song request, or a sweet note...",
-                opt_yes: "Yes",
-                opt_no: "No",
-                btn_send: "Submit Response",
-                btn_sending: "Sending...",
-                msg_success: "Thank you! Your response has been recorded.",
-                msg_not_configured: "This form is not connected to Google Sheets. Your response was not sent.",
-                msg_error: "An error occurred while sending. Please try again.",
-                footer_thanks: "We look forward to celebrating this unforgettable day with you."
+                nav_hotel: "Hotel",
+                nav_form: "Form",
+                top_tagline: "By our side • À nos côtés • Blisko nas",
+                invite_line: "We are delighted to invite you to our wedding",
+                wedding_date: "August 5, 2027",
+                days: "Days",
+                hours: "Hours",
+                minutes: "Min",
+                seconds: "Sec",
+                cta_form: "Open the form",
+                prog_kicker: "August 5, 2027",
+                prog_title: "Day schedule",
+                step_1500: "Welcome at the hotel",
+                step_1530: "Symbolic ceremony at the reception venue",
+                step_1630: "French cocktail reception",
+                step_1800: "Wedding dinner",
+                step_2030: "Second evening serving",
+                step_2230: "Third evening serving",
+                step_2330: "Wedding cake",
+                step_0400: "End of reception",
+                venue_kicker: "Reception venue",
+                venue_desc: "Symbolic ceremony, French cocktail reception, wedding dinner, evening servings, wedding cake, and dancing until 4:00 AM.",
+                hotel_kicker: "Accommodation",
+                hotel_desc: "Hotel check-in welcome scheduled at 3:00 PM so you can settle in before heading to the reception venue.",
+                form_kicker: "Questionnaire",
+                form_title: "Online form",
+                form_desc: "All your details and preferences are collected directly through our Google Form.",
+                form_btn: "Open Google Form"
+            },
+            pl: {
+                nav_home: "Start",
+                nav_program: "Harmonogram",
+                nav_venue: "Przyjęcie",
+                nav_hotel: "Hotel",
+                nav_form: "Formularz",
+                top_tagline: "Blisko nas • À nos côtés",
+                invite_line: "Mamy zaszczyt zaprosić Was na nasz ślub",
+                wedding_date: "5 sierpnia 2027",
+                days: "Dni",
+                hours: "Godz",
+                minutes: "Min",
+                seconds: "Sek",
+                cta_form: "Przejdź do formularza",
+                prog_kicker: "5 sierpnia 2027",
+                prog_title: "Harmonogram dnia",
+                step_1500: "Powitanie w hotelu",
+                step_1530: "Ceremonia świecka na miejscu przyjęcia",
+                step_1630: "Francuski toast i poczęstunek",
+                step_1800: "Obiad weselny",
+                step_2030: "Drugie danie ciepłe",
+                step_2230: "Trzecie danie ciepłe",
+                step_2330: "Tort weselny",
+                step_0400: "Zakończenie przyjęcia",
+                venue_kicker: "Miejsce przyjęcia",
+                venue_desc: "Ceremonia świecka, francuski poczęstunek, obiad weselny, kolejne dania, tort weselny i zabawa do 4:00.",
+                hotel_kicker: "Zakwaterowanie",
+                hotel_desc: "Powitanie w hotelu o 15:00, aby spokojnie się zakwaterować przed udaniem się na miejsce przyjęcia.",
+                form_kicker: "Ankieta",
+                form_title: "Formularz online",
+                form_desc: "Wszystkie informacje i preferencje zbieramy bezpośrednio przez formularz Google Form.",
+                form_btn: "Otwórz formularz Google Form"
             }
         };
 
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('wedding_lang', lang);
-            document.documentElement.lang = lang;
 
-            // Update pill buttons
-            ['fr', 'pl', 'en'].forEach(l => {
-                const btn = document.getElementById(`btn-${l}`);
+            ['fr', 'en', 'pl'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (!btn) return;
                 if (l === lang) {
-                    btn.className = "px-2.5 py-1 text-xs rounded-full font-medium bg-sage-dark text-ivory transition";
+                    btn.className = "px-2.5 py-1 text-xs rounded tracking-wider font-medium bg-[#243B31] text-[#F9F7F2] transition";
                 } else {
-                    btn.className = "px-2.5 py-1 text-xs rounded-full font-medium text-sage-medium hover:text-sage-dark transition";
+                    btn.className = "px-2.5 py-1 text-xs rounded tracking-wider font-medium bg-white text-[#5C6E64] border border-[#C5B38A]/35 hover:text-[#243B31] transition";
                 }
             });
 
-            // Update text elements
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (i18n[lang] && i18n[lang][key]) {
-                    el.innerText = i18n[lang][key];
-                }
-            });
-
-            // Update placeholders
-            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-                const key = el.getAttribute('data-i18n-ph');
-                if (i18n[lang] && i18n[lang][key]) {
-                    el.placeholder = i18n[lang][key];
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
                 }
             });
         }
 
-        function startCountdown() {
-            // 17 juillet 2027 à 15h30
-            const targetDate = new Date('2027-07-17T15:30:00').getTime();
-
-            function update() {
-                const now = new Date().getTime();
-                const diff = targetDate - now;
-
-                if (diff > 0) {
-                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-                    document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
-                    document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
-                    document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
-                    document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
-                }
+        // Compte à rebours fixé au 5 août 2027 à 15:00
+        const weddingDate = new Date("2027-08-05T15:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            if (diff > 0) {
+                document.getElementById("cd-days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("cd-hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("cd-minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("cd-seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
             }
+        }, 1000);
 
-            update();
-            setInterval(update, 1000);
-        }
-
-        async function submitRSVP(e) {
-            e.preventDefault();
-
-            const submitBtn = document.getElementById('rsvpSubmitBtn');
-            const submitText = document.getElementById('rsvpSubmitText');
-            const spinner = document.getElementById('rsvpSpinner');
-            const alertBox = document.getElementById('rsvpAlert');
-
-            if (HARDCODED_SCRIPT_URL.includes('TON_ID_DE_SCRIPT')) {
-                alertBox.className = "mb-6 p-4 rounded-2xl text-sm border bg-red-50 border-red-200 text-red-800 text-center font-medium";
-                alertBox.textContent = i18n[currentLang].msg_not_configured;
-                alertBox.classList.remove('hidden');
-                return;
-            }
-
-            const formData = new FormData(e.target);
-            const data = {
-                nom: formData.get('fullName'),
-                langue: currentLang.toUpperCase(),
-                presenceMariage: formData.get('attWedding'),
-                presenceBrunch: formData.get('attBrunch'),
-                vegetarien: formData.get('vegetarian'),
-                allergies: formData.get('allergies') || '-',
-                alcool: formData.get('alcohol'),
-                chambre: formData.get('room'),
-                remarques: formData.get('comments') || '-'
-            };
-
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-70');
-            submitText.innerText = i18n[currentLang].btn_sending;
-            spinner.classList.remove('hidden');
-            alertBox.classList.add('hidden');
-
-            try {
-                await fetch(HARDCODED_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                    body: JSON.stringify(data)
-                });
-
-                alertBox.className = "mb-6 p-4 rounded-2xl text-sm border bg-emerald-50/90 border-emerald-200 text-sage-dark text-center font-medium";
-                alertBox.innerHTML = `<i class="fa-solid fa-check mr-2 text-champagne-dark"></i> ${i18n[currentLang].msg_success}`;
-                alertBox.classList.remove('hidden');
-                e.target.reset();
-            } catch (err) {
-                alertBox.className = "mb-6 p-4 rounded-2xl text-sm border bg-red-50 border-red-200 text-red-800 text-center font-medium";
-                alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> ${i18n[currentLang].msg_error}`;
-                alertBox.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-70');
-                submitText.innerText = i18n[currentLang].btn_send;
-                spinner.classList.add('hidden');
-            }
-        }
-
-        window.onload = function() {
-            setLanguage(currentLang);
-            startCountdown();
-        };
+        setLanguage(currentLang);
     </script>
 </body>
 </html>
